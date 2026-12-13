@@ -1,5 +1,11 @@
 # Assert — 独立标准参考图库
 
+## IP 原图归档（私有仓库）
+
+本仓库已转为私有仓库，[asset_vault.py](scripts/asset_vault.py) 负责按 SHA-256 保存原字节、来源关系与批次指纹。`vault/` 是本地受控数据（不入 Git），每次 `IP-Flywheel-DLC` 更新（含图与结构）后同步入库至此，再由 `ip_flywheel` 装配只读快照。下方 `assets/` 仍用于既有采集与标准图流程，`.legacy/` 仅作归档。入库校验通过只表示文件可读与内容可核对。
+
+在本仓用 `.venv/bin/python scripts/asset_vault.py ingest --plan <计划.jsonl> --root <接收根> --parent <上版摘要>` 增量接收。首版省略 `--parent`。`verify <版本>` 复核原图，`export <版本> --selection <来源路径清单> --out <新目录>` 按显式范围导出。
+
 本项目独立负责标准参考图片的采集、来源记录、身份映射、文件校验与验收。使用本项目自己的代码、环境和资源；外部消费者通过导出的文件接入，不共享源码或虚拟环境。
 
 ## 独立环境

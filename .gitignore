@@ -28,3 +28,6 @@ output/template_wiki_enrichment/*
 !output/character_wiki_portraits/
 output/character_wiki_portraits/*
 !output/character_wiki_portraits/contact_sheets/
+
+# 原件与受控来源台账
+/vault/
