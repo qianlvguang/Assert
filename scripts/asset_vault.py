@@ -156,6 +156,44 @@ def read_snapshot(vault, version):
     return rows, assets
 
 
+def enrich(plan, vault, parent):
+    """在不修改父快照和对象文件的前提下，为既有来源记录回填缺失的元数据并发布新快照。"""
+    rows, objects = read_snapshot(vault, parent)
+    by_path = {r["path"]: r for r in rows}
+    allowed_fields = ("rights", "source", "image_url", "credit", "original", "verification")
+    updated = 0
+    with plan.open(encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            patch = json.loads(line)
+            p = patch.get("path")
+            digest = patch.get("sha256")
+            if p not in by_path:
+                raise ValueError(f"回填目标路径不存在于父快照: {p}")
+            target = by_path[p]
+            if target["sha256"] != digest:
+                raise ValueError(f"回填目标 sha256 不符: {p}")
+            for k in ("role", "pack"):
+                if k in patch and patch[k] != target.get(k):
+                    raise ValueError(f"禁止修改不可变字段 {k}: {p}")
+            changed = False
+            for k in allowed_fields:
+                if k not in patch or patch[k] is None:
+                    continue
+                cur_val = target.get(k)
+                if cur_val is None or cur_val == "":
+                    target[k] = patch[k]
+                    changed = True
+                elif cur_val != patch[k]:
+                    raise ValueError(f"禁止覆盖已有非空字段 {k} ({p}): {cur_val!r} vs {patch[k]!r}")
+            if changed:
+                updated += 1
+    if updated == 0:
+        raise ValueError("回填计划未产生任何有效元数据更新")
+    return publish(vault, sorted(rows, key=lambda r: r["path"]), objects)
+
+
 def export_subset(vault, version, selection, out):
     """受控归档恢复。仅按显式来源路径清单导出，无关来源记录不随包发送。"""
     rows, assets = read_snapshot(vault, version)
@@ -178,6 +216,9 @@ def main():
     imp.add_argument("--plan", type=Path, required=True)
     imp.add_argument("--root", type=Path, required=True)
     imp.add_argument("--parent")
+    enr = commands.add_parser("enrich")
+    enr.add_argument("--plan", type=Path, required=True)
+    enr.add_argument("--parent", required=True)
     commands.add_parser("verify").add_argument("version")
     subset = commands.add_parser("export")
     subset.add_argument("version")
@@ -187,6 +228,8 @@ def main():
     os.umask(0o077)
     if args.cmd == "ingest":
         result = ingest(args.plan, args.root, args.vault, args.parent)
+    elif args.cmd == "enrich":
+        result = enrich(args.plan, args.vault, args.parent)
     elif args.cmd == "verify":
         rows, objects = read_snapshot(args.vault, args.version)
         result = dict(id=args.version, sources=len(rows), verified=len(objects))

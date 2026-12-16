@@ -88,3 +88,17 @@ python3 -m venv .venv
 .venv/bin/python scripts/build_template_library.py
 .venv/bin/python scripts/build_template_review_html.py
 ```
+## 2.0.2 原图增量
+
+随附 `assert_candidates_v2_0_2.zip`，共 1,098 张候选原件，340,390,021 字节。来源与用途台账见包内 `plan.jsonl` 和仓库 `manifests/brand_candidates_v2_0_2.jsonl`。所有候选均待人工复核，未获训练授权。
+
+压缩包 SHA-256 为 `7bc0d6897f1502ba52c04f4abd2a7f6b5135c6f22d0a4323eca8b6988f8afc1f`。
+
+在已完成 2.0.2 来源回填的库内，从解压目录增量接收。此前的 2.0.1 版本可先用主库 backfill_assert_metadata.py 回填。仅本批原件包含在附件中。
+
+```bash
+.venv/bin/python scripts/asset_vault.py ingest --root "$unpacked" --plan "$unpacked/plan.jsonl" --parent ffafbafc2e2650f009944aba7e38f25233ae0e8caf018d720b848c9b9f642dfe
+.venv/bin/python scripts/asset_vault.py verify bedd56cafc4b2d9f2cfb3c1f93174bac12d645d3b17bba8dfbb0c4e33d5205cf
+```
+
+新快照共 32,986 个对象、48,844 条来源、0 个隔离对象。
