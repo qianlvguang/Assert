@@ -1,6 +1,6 @@
 # Assert 工作约定
 
-> 本仓库为私有仓，IP 参考图通过 [asset_vault.py](scripts/asset_vault.py) 和显式来源清单交付。`vault/` 保存原图和版本，每次 `IP-Flywheel-DLC` 更新后同步入库，IP 主库与增量包维护档案和引用。
+> 本仓库为公开仓，完整 vault/ 保持本地存储，IP 参考图通过 [asset_vault.py](scripts/asset_vault.py) 和显式来源清单交付。`vault/` 保存原图和版本，每次 `IP-Flywheel-DLC` 更新后同步入库，IP 主库与增量包维护档案和引用。
 
 先遵循上层工作区约定。本项目负责标准参考图片采集、身份映射、文件校验与验收。
 

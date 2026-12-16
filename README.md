@@ -1,8 +1,14 @@
 # Assert — 独立标准参考图库
 
-## IP 原图归档（私有仓库）
+## 下载更新
 
-本仓库已转为私有仓库，[asset_vault.py](scripts/asset_vault.py) 负责按 SHA-256 保存原字节、来源关系与批次指纹。`vault/` 是本地受控数据（不入 Git），每次 `IP-Flywheel-DLC` 更新（含图与结构）后同步入库至此，再由 `ip_flywheel` 装配只读快照。下方 `assets/` 仍用于既有采集与标准图流程，`.legacy/` 仅作归档。入库校验通过只表示文件可读与内容可核对。
+[直接下载 2.0.2 原图增量包（约 326 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.2/assert_candidates_v2_0_2.zip) · [最新发布](https://github.com/qianlvguang/Assert/releases/latest) · [全部版本](https://github.com/qianlvguang/Assert/releases)
+
+本包对应 [DLC v2.0.2](https://github.com/qianlvguang/ip-flywheel-dlc/releases/tag/v2.0.2)，包含 1,098 张待审原件和入库计划。请下载同版本的 Release 附件。GitHub 自动生成的源码压缩包不含本批原件。完整历史库仍在本地保存，增量接收命令和校验值见本文末尾。
+
+## IP 原图归档
+
+本仓库公开提供代码、清单及选定的增量附件。[asset_vault.py](scripts/asset_vault.py) 负责按 SHA-256 保存原字节、来源关系与批次指纹。`vault/` 是本地受控数据（不入 Git），每次 `IP-Flywheel-DLC` 更新（含图与结构）后同步入库至此，再由 `ip_flywheel` 装配只读快照。下方 `assets/` 仍用于既有采集与标准图流程，`.legacy/` 仅作归档。入库校验通过只表示文件可读与内容可核对。
 
 在本仓用 `.venv/bin/python scripts/asset_vault.py ingest --plan <计划.jsonl> --root <接收根> --parent <上版摘要>` 增量接收。首版省略 `--parent`。`verify <版本>` 复核原图，`export <版本> --selection <来源路径清单> --out <新目录>` 按显式范围导出。
 
@@ -88,6 +94,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/build_template_library.py
 .venv/bin/python scripts/build_template_review_html.py
 ```
+
 ## 2.0.2 原图增量
 
 随附 `assert_candidates_v2_0_2.zip`，共 1,098 张候选原件，340,390,021 字节。来源与用途台账见包内 `plan.jsonl` 和仓库 `manifests/brand_candidates_v2_0_2.jsonl`。所有候选均待人工复核，未获训练授权。
