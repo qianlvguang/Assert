@@ -2,9 +2,9 @@
 
 ## 下载更新
 
-[直接下载 2.0.2 原图增量包（约 326 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.2/assert_candidates_v2_0_2.zip) · [最新发布](https://github.com/qianlvguang/Assert/releases/latest) · [全部版本](https://github.com/qianlvguang/Assert/releases)
+[直接下载 2.0.4 原图增量包（约 121.7 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.4/assert_tplv6_v2_0_4.zip) · [最新发布](https://github.com/qianlvguang/Assert/releases/latest) · [全部版本](https://github.com/qianlvguang/Assert/releases)
 
-本包对应 [DLC v2.0.2](https://github.com/qianlvguang/ip-flywheel-dlc/releases/tag/v2.0.2)，包含 1,098 张待审原件和入库计划。请下载同版本的 Release 附件。GitHub 自动生成的源码压缩包不含本批原件。完整历史库仍在本地保存，增量接收命令和校验值见本文末尾。
+本包对应 [DLC v2.0.4](https://github.com/qianlvguang/ip-flywheel-dlc/releases/tag/v2.0.4)，包含 436 张待审原件和入库计划。请下载同版本的 Release 附件。GitHub 自动生成的源码压缩包不含本批原件。完整历史库仍在本地保存，增量接收命令和校验值见本文末尾（历史 [2.0.2 原图增量包（约 326 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.2/assert_candidates_v2_0_2.zip) 亦保留在对应 Release）。
 
 ## IP 原图归档
 
@@ -109,3 +109,18 @@ python3 -m venv .venv
 ```
 
 新快照共 32,986 个对象、48,844 条来源、0 个隔离对象。
+
+## 2.0.4 原图增量
+
+随附 `assert_tplv6_v2_0_4.zip`，共 436 张候选原件，127,650,077 字节（约 121.7 MiB）。来源与用途台账见包内 `plan.jsonl` 和仓库 `manifests/tplv6_expand_v2_0_4.jsonl`。所有候选均待人工复核，未获训练授权。
+
+压缩包 SHA-256 为 `29d1b39ee83f22f065d2179fa719a4516f613dbede2485b311d7d89f2fae95d7`。
+
+在已完成 `v2.0.2` 入库的库内，从解压目录增量接收。仅本批原件包含在附件中。
+
+```bash
+.venv/bin/python scripts/asset_vault.py ingest --root "$unpacked" --plan "$unpacked/plan.jsonl" --parent bedd56cafc4b2d9f2cfb3c1f93174bac12d645d3b17bba8dfbb0c4e33d5205cf
+.venv/bin/python scripts/asset_vault.py verify 318042bcb91c1a6ca7b0436725ffa258edc1a2fc2d980f10a6f7c9ee03c9695a
+```
+
+新快照共 33,422 个对象、49,280 条来源、0 个隔离对象。
