@@ -2,9 +2,9 @@
 
 ## 下载更新
 
-[直接下载 2.0.4 原图增量包（约 121.7 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.4/assert_tplv6_v2_0_4.zip) · [最新发布](https://github.com/qianlvguang/Assert/releases/latest) · [全部版本](https://github.com/qianlvguang/Assert/releases)
+[直接下载 2.0.5 收官版原图增量包（约 317.1 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.5/assert_name_audit_v2_0_5.zip) · [最新发布](https://github.com/qianlvguang/Assert/releases/latest) · [全部版本](https://github.com/qianlvguang/Assert/releases)
 
-本包对应 [DLC v2.0.4](https://github.com/qianlvguang/ip-flywheel-dlc/releases/tag/v2.0.4)，包含 436 张待审原件和入库计划。请下载同版本的 Release 附件。GitHub 自动生成的源码压缩包不含本批原件。完整历史库仍在本地保存，增量接收命令和校验值见本文末尾（历史 [2.0.2 原图增量包（约 326 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.2/assert_candidates_v2_0_2.zip) 亦保留在对应 Release）。
+本包对应 [DLC v2.0.5](https://github.com/qianlvguang/ip-flywheel-dlc/releases/tag/v2.0.5)（2.0 收官版），包含 1,305 张待审原件和入库计划。请下载同版本的 Release 附件。GitHub 自动生成的源码压缩包不含本批原件。完整历史库仍在本地保存，增量接收命令和校验值见本文末尾（历史 [2.0.4 原图增量包（约 121.7 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.4/assert_tplv6_v2_0_4.zip) 与 [2.0.2 原图增量包（约 326 MiB）](https://github.com/qianlvguang/Assert/releases/download/v2.0.2/assert_candidates_v2_0_2.zip) 亦保留在对应 Release）。
 
 ## IP 原图归档
 
@@ -124,3 +124,18 @@ python3 -m venv .venv
 ```
 
 新快照共 33,422 个对象、49,280 条来源、0 个隔离对象。
+
+## 2.0.5 原图增量（2.0 收官版）
+
+随附 `assert_name_audit_v2_0_5.zip`，共 1,305 张候选原件（含 Wave 1 587 + Wave 2 619 + 剔除复核回收 9 + Wave 3 种子扩图 90），332,471,563 字节（约 317.1 MiB）。来源与用途台账见包内 `plan.jsonl` 和仓库 `manifests/name_audit_and_expand_v2_0_5.jsonl`。所有候选均待人工复核，未获训练授权。
+
+压缩包 SHA-256 为 `973241bbf7bf9a07717d924bd8c9eb2a4f38765121afa6127aa8c7aee34854fd`。
+
+在已完成 `v2.0.4` 入库的库内，从解压目录增量接收。仅本批原件包含在附件中。
+
+```bash
+.venv/bin/python scripts/asset_vault.py ingest --root "$unpacked" --plan "$unpacked/plan.jsonl" --parent 318042bcb91c1a6ca7b0436725ffa258edc1a2fc2d980f10a6f7c9ee03c9695a
+.venv/bin/python scripts/asset_vault.py verify 0735512bc4afc212a7f679565b2be2bf01f2d38da0efee6352dda2192ea03f4b
+```
+
+新快照共 34,727 个对象、50,585 条来源、0 个隔离对象。
